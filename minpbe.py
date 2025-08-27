@@ -99,11 +99,12 @@ class RegexTokenizer(BasicTokenizer):
         chunks = self.pretokenize(text)
         tokens = []
         for chunk in chunks:
-            tokens.append(super().encode(chunk))
+            tokens.extend(super().encode(chunk)) ##difference between extend and append?
+            print(tokens)
         return tokens
     
     def decode(self, tokens):
-        return super().decode(text)
+        return super().decode(tokens)
     
 
 
@@ -113,6 +114,6 @@ text = f.read()
 GPT4_SPLIT_PATTERN = r"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p{L}\p{N}]?+\p{L}+|\p{N}{1,3}| ?[^\s\p{L}\p{N}]++[\r\n]*|\s*[\r\n]|\s+(?!\S)|\s+"""
     
 regtokenizer = RegexTokenizer(GPT4_SPLIT_PATTERN)
-regtokenizer.train(text, 257)
-mytext = regtokenizer.encode("HEY every its me!")
+regtokenizer.train(text, 300)
+mytext = regtokenizer.encode("HEY every its me! Favorite Taylor Swiftie")
 print(regtokenizer.decode(mytext))
